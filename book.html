@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
-  <meta charset="UTF-8">
+    <title>Books Details</title>
+    <link rel="stylesheet" href="style.css">
   <title>Books Details</title>
   <link rel="stylesheet" href="style.css">
   <style>
@@ -30,11 +31,8 @@
       <a href="Categories.html">Categories</a>
     </nav>
   </header>
-
-  <!-- Books will be injected here from XML -->
   <div id="books-root"></div>
-
-  <!-- Embedded XML data (11 books) -->
+  <div id="books-root"></div>
   <script type="text/xml" id="xmlData">
     <library>
       <book>
@@ -123,13 +121,14 @@
 
     const books = xmlDoc.getElementsByTagName("book");
     let htmlContent = "";
-
+    const freeBooks = ["حالة الاستثناء", "محاورة فيدون", "دليل الشمعة الملتوية", "A Mind For Numbers", "كل أزرق السماء"];
     for (let i = 0; i < books.length; i++) {
       const image = books[i].getElementsByTagName("image")[0].textContent;
       const title = books[i].getElementsByTagName("title")[0].textContent;
       const author = books[i].getElementsByTagName("author")[0].textContent;
       const category = books[i].getElementsByTagName("category")[0].textContent;
       const description = books[i].getElementsByTagName("description")[0].textContent;
+      const isFree = freeBooks.includes(title);
 
       htmlContent += `
         <div class="container">
@@ -137,6 +136,12 @@
             <img src="${image}" alt="${title}">
             <div class="details">
               <h2>${title}</h2>
+              <p><strong>Author:</strong> ${author}</p>
+              <p><strong>Category:</strong> ${category}</p>
+              <p><strong>Description:</strong> ${description}</p>
+              <div class="buttons">
+                ${isFree ? `<a href="reader.html?book=${encodeURIComponent(title)}">Read Now</a>` : ""}
+                <button onclick="addToLibrary('${title}')">Add to the library</button>
               <p><strong>المؤلف:</strong> ${author}</p>
               <p><strong>التصنيف:</strong> ${category}</p>
               <p><strong>الوصف:</strong> ${description}</p>
@@ -146,14 +151,17 @@
               </div>
             </div>
           </div>
-        </div>
-      `;}
+        </div>      `;}
+    document.getElementById("books-root").innerHTML = htmlContent;
+
+    function addToLibrary(bookName) {
+
+      alert("The Book Is Added " + bookName + " To Your Library");    ;}
 
     document.getElementById("books-root").innerHTML = htmlContent;
 
     function addToLibrary(bookName) {
-      alert("The Book Is Added" + bookName + " To Your Library");
-    }
+      alert("📖 تمت إضافة الكتاب: " + bookName + " إلى مكتبتك!")}
   </script>
 </body>
 </html>
