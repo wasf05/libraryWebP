@@ -11,11 +11,12 @@ body {
   background-color: var(--fresh-page);
   color: var(--blue-gray);
 }
-.main-header {
- display: flex; justify-content: space-between; align-items: canter;background-color:#5a1f2b; padding: 15px 40px;color:#FFFFFF}
- .logo{ margin: 0;font-size:22px;}
- .navbar a {color:#FFFFFF;text-decoration: none;margin-left: 20px; font-size:16px;}
- .navbar a:hover{text-decoration: underline;}
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--rich-bordeaux);
+  color: var(--white);
+}
 .search-bar {
   text-align: center;
   margin: 20px;
@@ -38,10 +39,12 @@ body {
 .search-bar button:hover {
   background-color: #5a1f2b;
 }
-.results .recent-title{align-self: flex-start; margin-left: 60px;margin-bottom:10px;}
-.recent-title{font-size:24px;color:#607D8B;margin-left:60px;margin-bottom: 15px;margin-bottom:2px solid #ccc; display: inline-block;}
 .results {
-  display: flex;justify-content:center;align-items:center;gap:10px;}
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
 .book-card {
   background-color: var(--old-paper);
   padding: 15px;
@@ -75,3 +78,8 @@ body {
 .btn-details:hover {
   background-color: #5a1f2b;
 }
+/* Header navbar links */
+header .navbar { margin-top: 8px; }
+header .navbar a { color: var(--white); text-decoration: none; margin: 0 8px; font-weight: 600; }
+header .navbar a:visited { color: var(--white); }
+header .navbar a:hover { text-decoration: underline; }
